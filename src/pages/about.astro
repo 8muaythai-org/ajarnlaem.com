@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="About · Ajarn Laem" description="Ajarn Laem has spent 30 years coaching Muay Thai, from the countryside of Ubon Ratchathani to world-class gyms.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1>Skills are cheap. Passion is priceless.</h1>
+      <p>A coach shaped in Ubon Ratchathani, trusted by world champions, and still on the pads every day.</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap split">
+      <div class="frame frame-about">
+        <img src="/images/aj-student-1.jpg" alt="Ajarn Laem coaching" />
+      </div>
+      <div class="copy">
+        <p>
+          Owing to his passion for the sport, Ajarn Laem found his purpose in imparting the art of Muay Thai to anyone who wants to learn it.
+        </p>
+        <p>
+          He started coaching in the rural countryside of Ubon Ratchathani. His technical knowledge and coaching style were quickly recognised, and he was invited to coach in the city, where he trained amateur and professional fighters to victory.
+        </p>
+        <p>
+          Ajarn Laem has coached at world-class gyms in Germany, China, Italy, and France, and has worked with prominent martial artists across stadium Muay Thai, kickboxing, and the UFC.
+        </p>
+        <p>
+          Apart from thirty years of knowledge, his professionalism and patience stand out. Constant support for his students has made him well sought after. There is never a dull moment in class.
+        </p>
+        <div class="actions">
+          <a class="btn" href="/students">Meet the students</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Fighters he has worked with</h2>
+      </div>
+      <ul class="list-names">
+        <li>Song Yadong <span>#2 UFC bantamweight</span></li>
+        <li>Mathias Gallo Cassarino <span>Lumpinee, WPMF and WBC champion</span></li>
+        <li>Kem Sitsongpeenong <span>WMC and Thailand champion</span></li>
+        <li>Sitthichai Sitsongpeenong <span>Glory and Lumpinee champion</span></li>
+        <li>Yodwicha <span>Lumpinee and WBC champion</span></li>
+        <li>Aranchai Kiatpattarapan <span>WBC champion</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="padding-top: 0;">
+    <div class="wrap">
+      <div class="videos">
+        <div class="video">
+          <iframe
+            src="https://www.youtube.com/embed/KOcMIHaqwKw"
+            title="Ajarn Laem coaching"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="video">
+          <iframe
+            src="https://www.youtube.com/embed/f-u6yHNZhg0?start=143"
+            title="Ajarn Laem session"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">Locate me</p>
+        <h2 style="font-size: clamp(2.6rem, 5vw, 4.2rem); margin-top: 0.4rem;">{site.gym}</h2>
+        <p class="address">
+          {site.address.map((line) => (
+            <span>
+              {line}
+              <br />
+            </span>
+          ))}
+        </p>
+        <a class="btn btn-gold" href={site.maps} target="_blank" rel="noreferrer">Find me</a>
+      </div>
+      <div class="pill-row">
+        <a class="pill" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="pill" href={site.instagram} target="_blank" rel="noreferrer">Instagram</a>
+        <a class="pill" href={site.youtube} target="_blank" rel="noreferrer">YouTube</a>
+      </div>
+    </div>
+  </section>
+</Base>

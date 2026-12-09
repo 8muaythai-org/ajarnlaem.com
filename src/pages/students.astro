@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, students } from '../data/site';
+---
+
+<Base title="Students · Ajarn Laem" description="Fighters coached by Ajarn Laem, including Song Yadong, Mathias Gallo Cassarino, Sitthichai, Kem, and Yodwicha.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Students</p>
+      <h1>From the countryside to the world stage.</h1>
+      <p>A few of the fighters personally coached by Ajarn Laem, spanning Muay Thai and kickboxing, all the way to the international stages of ONE Championship and the UFC.</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      {
+        students.map((student) => (
+          <article class="profile" id={student.id}>
+            <img src={student.image} alt={student.alt} />
+            <div>
+              <h2>{student.name}</h2>
+              <p class="meta">{student.record}</p>
+              <ul>
+                {student.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">Train here</p>
+        <h2 style="font-size: clamp(2.6rem, 5vw, 4.2rem); margin-top: 0.4rem;">{site.gym}</h2>
+        <p class="address">
+          {site.address.map((line) => (
+            <span>
+              {line}
+              <br />
+            </span>
+          ))}
+        </p>
+        <a class="btn btn-gold" href={site.maps} target="_blank" rel="noreferrer">Find me</a>
+      </div>
+      <div class="pill-row">
+        <a class="pill" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="pill" href={site.instagram} target="_blank" rel="noreferrer">Instagram</a>
+        <a class="pill" href={site.youtube} target="_blank" rel="noreferrer">YouTube</a>
+      </div>
+    </div>
+  </section>
+</Base>
