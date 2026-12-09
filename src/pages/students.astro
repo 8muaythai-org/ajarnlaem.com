@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { students } from '../data/site';
+---
+
+<Base title="Students · Ajarn Laem" description="Fighters coached by Ajarn Laem, including Song Yadong, Mathias Gallo Cassarino, Sitthichai, Kem, and Yodwicha.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Students</p>
+      <h1>From the countryside to the world stage.</h1>
+      <p>A few of the fighters personally coached by Ajarn Laem, spanning Muay Thai and kickboxing, all the way to the international stages of ONE Championship and the UFC.</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      {
+        students.map((student) => (
+          <article class="profile" id={student.id}>
+            <img src={student.image} alt={student.alt} />
+            <div>
+              <h2>{student.name}</h2>
+              <p class="meta">{student.record}</p>
+              <ul>
+                {student.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+</Base>

@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Ajarn Laem',
+  description = 'Learn authentic Muay Thai in Singapore with Ajarn Laem. 30+ years of coaching, from beginners to world champions.',
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/students', label: 'Students' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Ajarn <span>Laem</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="nav">
+        {
+          nav.map((item) => (
+            <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <slot />
+    <footer class="site-footer" id="contact">
+      <div class="wrap footer-card">
+        <div class="footer-hero">
+          <h2 class="footer-display" aria-label="Where to find me">
+            <span>Where to</span>
+            <span class="is-outline">find</span>
+            <span>me</span>
+          </h2>
+          <div class="footer-copy">
+            <p>
+              Learn authentic Muay Thai from a coach who grooms world champions. Thirty years of teaching. All levels welcome.
+            </p>
+            <p class="footer-where">Where?</p>
+            <p class="footer-address">
+              {site.gym}<br />
+              {site.address.join(', ')}
+            </p>
+            <a class="footer-directions" href={site.maps} target="_blank" rel="noreferrer">
+              Find the gym
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bar">
+          <div class="footer-social">
+            <a href={site.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
+            </a>
+            <a href={site.youtube} target="_blank" rel="noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 9.5v5l5-2.5-5-2.5z" fill="currentColor"/></svg>
+            </a>
+            <a href={`mailto:${site.email}`} aria-label="Email">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-legal">
+          <p>© {new Date().getFullYear()} Ajarn Laem</p>
+          <p class="footer-mark">Ajarn <span>Laem</span></p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const button = document.querySelector('.nav-toggle');
+      const nav = document.querySelector('#site-nav');
+      button?.addEventListener('click', () => {
+        const open = nav?.classList.toggle('is-open');
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import { students, testimonials } from '../data/site';
+
+const featured = students.filter((s) => ['mathias', 'yadong', 'sitthichai'].includes(s.id));
+---
+
+<Base>
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Muay Thai · Singapore</p>
+      <h1>Ajarn Laem</h1>
+      <p class="lede">
+        Learn authentic Muay Thai from a coach who grooms world champions. Thirty years of teaching. All levels welcome.
+      </p>
+      <div class="actions">
+        <a class="btn" href="#contact">Train with Ajarn</a>
+        <a class="btn btn-ghost" href="/about">About me</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <strong>30+ years</strong>
+      <span>Coaching and training around the world</span>
+    </div>
+    <div class="stat">
+      <strong>All levels</strong>
+      <span>Beginners through professionals</span>
+    </div>
+    <div class="stat">
+      <strong>Champions</strong>
+      <span>UFC, Lumpinee, WBC, Glory</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap split">
+      <div class="frame">
+        <img src="/images/aj-student-2.jpg" alt="Ajarn Laem with students" />
+      </div>
+      <div class="copy">
+        <p class="eyebrow">Who I am</p>
+        <h2 style="font-size: clamp(2.6rem, 5vw, 4.2rem); margin: 0.4rem 0 1rem;">Technique first. Foundation always.</h2>
+        <p>
+          Ajarn Laem is a Thai trainer from Ubon Ratchathani who has coached students of every level, from absolute beginners to multiple-time world champions. Notable students include Mathias Gallo Cassarino, Kem Sitsongpeenong, Song Yadong, Sitthichai Sitsongpeenong, and Yodwicha.
+        </p>
+        <p>
+          Sessions focus on the authentic art of Muay Thai: proper technique and a strong foundation, shaped to your current skill and what you want from training. With thirty years of pad holding, come feel the difference.
+        </p>
+        <div class="actions">
+          <a class="btn btn-ghost" href="/about">About Ajarn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>In the gym</h2>
+      </div>
+      <div class="videos">
+        <div class="video">
+          <iframe
+            src="https://www.youtube.com/embed/xJHr8ZHHo_Q"
+            title="Training with Ajarn Laem"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="video">
+          <iframe
+            src="https://www.youtube.com/embed/qOQOZGtfGB8"
+            title="Ajarn Laem technique"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 1rem;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Notable students</h2>
+        <a class="btn btn-ghost" href="/students">All students</a>
+      </div>
+      <div class="cards">
+        {
+          featured.map((student) => (
+            <a class="card" href={`/students#${student.id}`}>
+              <img src={student.image} alt={student.alt} />
+              <div class="card-body">
+                <h3>{student.name}</h3>
+                <p>{student.highlights[0]}</p>
+                <span class="more">Read more</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>From the floor</h2>
+        <p>Hear from his students</p>
+      </div>
+      <div class="quotes" id="quotes">
+        {
+          testimonials.map((item, index) => (
+            <blockquote class:list={['quote-card', { 'is-extra': index >= 6 }]}>
+              <p>{item.quote}</p>
+              <cite>{item.name}</cite>
+            </blockquote>
+          ))
+        }
+      </div>
+      <div class="quotes-more">
+        <button class="btn btn-ghost" type="button" id="more-quotes">View more</button>
+      </div>
+      <script>
+        const more = document.querySelector('#more-quotes');
+        const quotes = document.querySelector('#quotes');
+        more?.addEventListener('click', () => {
+          quotes?.classList.add('is-open');
+          more.remove();
+        });
+      </script>
+    </div>
+  </section>
+
+</Base>
