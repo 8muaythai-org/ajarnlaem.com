@@ -1,19 +1,31 @@
+import aranchaiImage from '../assets/images/aj-aranchai.jpeg';
+import kemImage from '../assets/images/aj-kem.jpeg';
+import mathiasImage from '../assets/images/aj-mathias-belts.jpeg';
+import sitthichaiImage from '../assets/images/aj-sitthichai.jpg';
+import yadongImage from '../assets/images/aj-yadong.jpeg';
+import yodwichaImage from '../assets/images/aj-yodwicha.jpeg';
+
 export const site = {
   name: 'Ajarn Laem',
+  url: 'https://ajarnlaem.com',
   email: 'ajarnlaem@8muaythaigym.com',
   instagram: 'https://www.instagram.com/ajarnlaem/',
   youtube: 'https://www.youtube.com/channel/UCaI2afqzJgd3N9fWhdjtdGA',
+  gymUrl: 'https://8muaythaigym.com',
   maps: 'https://8muaythaigym.com',
   gym: '8 Muay Thai',
   address: ['220 Orchard Road', 'Midpoint Orchard', '#03-01, Singapore 238852'],
+  streetAddress: '220 Orchard Road, Midpoint Orchard, #03-01',
+  postalCode: '238852',
+  image: 'https://ajarnlaem.com/images/hero.jpg',
 };
 
 export const students = [
   {
     id: 'mathias',
     name: 'Mathias Gallo Cassarino',
-    image: '/images/aj-mathias-belts.jpeg',
-    alt: 'Ajarn Laem with Mathias Gallo Cassarino and WBC belts',
+    image: mathiasImage,
+    alt: 'Ajarn Laem and Mathias Gallo Cassarino standing in the ring with championship belts',
     record: '60 wins (20 KOs), 39 losses, 5 draws',
     highlights: [
       '2017 SMM Sport Most Exciting Fight Of The Year',
@@ -26,16 +38,16 @@ export const students = [
   {
     id: 'yadong',
     name: 'Song Yadong',
-    image: '/images/aj-yadong.jpeg',
-    alt: 'Ajarn Laem with Song Yadong',
+    image: yadongImage,
+    alt: 'Ajarn Laem holding pads beside Song Yadong in the gym',
     record: '24 wins, 9 draws, 1 loss',
     highlights: ['#2 in the UFC Bantamweight rankings'],
   },
   {
     id: 'sitthichai',
     name: 'Sitthichai Sitsongpeenong',
-    image: '/images/aj-sitthichai.jpg',
-    alt: 'Sitthichai Sitsongpeenong',
+    image: sitthichaiImage,
+    alt: 'Sitthichai Sitsongpeenong standing on the ring ropes with Ajarn Laem after a fight',
     record: '127 wins (39 TKOs), 33 losses, 5 draws',
     highlights: [
       '2021 ONE Kickboxing Featherweight World Grand Prix Runner-up',
@@ -50,8 +62,8 @@ export const students = [
   {
     id: 'kem',
     name: 'Kem Sitsongpeenong',
-    image: '/images/aj-kem.jpeg',
-    alt: 'Kem Sitsongpeenong',
+    image: kemImage,
+    alt: 'Ajarn Laem with Kem Sitsongpeenong wearing a WBC championship belt',
     record: '130 wins, 26 losses, 4 draws',
     highlights: [
       '2012 Toyota Vigo Marathon Tournament Champion (154 lbs)',
@@ -66,8 +78,8 @@ export const students = [
   {
     id: 'yodwicha',
     name: 'Yodwicha',
-    image: '/images/aj-yodwicha.jpeg',
-    alt: 'Yodwicha',
+    image: yodwichaImage,
+    alt: 'Yodwicha seated ringside with Ajarn Laem after a fight',
     record: '184 wins, 53 losses, 1 draw',
     highlights: [
       '2020 WBC Muay Thai World Super Welterweight Champion (154 lbs)',
@@ -79,8 +91,8 @@ export const students = [
   {
     id: 'aranchai',
     name: 'Aranchai Kiatpatarapan',
-    image: '/images/aj-aranchai.jpeg',
-    alt: 'Aranchai Kiatpatarapan',
+    image: aranchaiImage,
+    alt: 'Ajarn Laem with Aranchai Kiatpatarapan wearing a WBC championship belt',
     record: 'WBC champion',
     highlights: [
       '2015 WBC Muay Thai championship',

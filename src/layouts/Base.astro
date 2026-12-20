@@ -5,20 +5,71 @@ import { site } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
-  title = 'Ajarn Laem',
+  title = 'Muay Thai Coach in Singapore · Ajarn Laem',
   description = 'Learn authentic Muay Thai in Singapore with Ajarn Laem. 30+ years of coaching, from beginners to world champions.',
+  noindex = false,
 } = Astro.props;
 
 const path = Astro.url.pathname;
+const canonicalPath = path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`;
+const canonical = new URL(canonicalPath, site.url).href;
+const fontHref =
+  'https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap';
 const nav = [
   { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/students', label: 'Students' },
+  { href: '/about/', label: 'About' },
+  { href: '/students/', label: 'Students' },
   { href: '/#contact', label: 'Contact' },
 ];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      name: site.name,
+      url: `${site.url}/`,
+      description,
+      publisher: { '@id': `${site.url}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${site.url}/#person`,
+      name: site.name,
+      jobTitle: 'Muay Thai coach',
+      url: `${site.url}/`,
+      image: site.image,
+      email: site.email,
+      sameAs: [site.instagram, site.youtube],
+      worksFor: { '@id': `${site.url}/#gym` },
+    },
+    {
+      '@type': 'SportsActivityLocation',
+      '@id': `${site.url}/#gym`,
+      name: site.gym,
+      url: site.gymUrl,
+      image: site.image,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.streetAddress,
+        addressLocality: 'Singapore',
+        postalCode: site.postalCode,
+        addressCountry: 'SG',
+      },
+    },
+  ],
+};
+
+function isCurrent(href: string) {
+  if (href.includes('#')) return false;
+  const normalized = href === '/' ? '/' : `${href.replace(/\/+$/, '')}/`;
+  return canonicalPath === normalized;
+}
 ---
 
 <!doctype html>
@@ -28,13 +79,30 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_SG" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={site.image} />
+    <meta property="og:image:alt" content="Ajarn Laem holding focus mitts for a student in the gym" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={site.image} />
     <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href={fontHref} as="style" />
+    <link href={fontHref} rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript>
+      <link href={fontHref} rel="stylesheet" />
+    </noscript>
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <header class="site-header">
@@ -43,14 +111,16 @@ const nav = [
       <nav id="site-nav" class="nav">
         {
           nav.map((item) => (
-            <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
               {item.label}
             </a>
           ))
         }
       </nav>
     </header>
-    <slot />
+    <main>
+      <slot />
+    </main>
     <footer class="site-footer" id="contact">
       <div class="wrap footer-card">
         <div class="footer-hero">
