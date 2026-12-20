@@ -1,13 +1,17 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { students } from '../data/site';
 ---
 
-<Base title="Students · Ajarn Laem" description="Fighters coached by Ajarn Laem, including Song Yadong, Mathias Gallo Cassarino, Sitthichai, Kem, and Yodwicha.">
+<Base title="Students of Ajarn Laem · Muay Thai and Kickboxing Champions" description="Fighters coached by Ajarn Laem: Song Yadong, Mathias Gallo Cassarino, Sitthichai Sitsongpeenong, Kem Sitsongpeenong, Yodwicha, and Aranchai Kiatpatarapan.">
   <header class="page-hero">
     <div class="wrap">
       <p class="eyebrow">Students</p>
-      <h1>From the countryside to the world stage.</h1>
+      <h1>
+        <span class="h1-topic">Fighters coached by Ajarn Laem</span>
+        From the countryside to the world stage.
+      </h1>
       <p>A few of the fighters personally coached by Ajarn Laem, spanning Muay Thai and kickboxing, all the way to the international stages of ONE Championship and the UFC.</p>
     </div>
   </header>
@@ -17,7 +21,13 @@ import { students } from '../data/site';
       {
         students.map((student) => (
           <article class="profile" id={student.id}>
-            <img src={student.image} alt={student.alt} />
+            <Image
+              src={student.image}
+              alt={student.alt}
+              widths={[280, 560]}
+              sizes="(max-width: 1080px) 100vw, 280px"
+              loading={student.id === students[0].id ? 'eager' : 'lazy'}
+            />
             <div>
               <h2>{student.name}</h2>
               <p class="meta">{student.record}</p>

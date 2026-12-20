@@ -1,44 +1,81 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import poster0 from '../assets/videos/xJHr8ZHHo_Q.jpg';
+import poster1 from '../assets/videos/qOQOZGtfGB8.jpg';
 import { students, testimonials } from '../data/site';
+import heroImage from '../assets/images/hero.jpg';
+import aboutImage from '../assets/images/aj-student-2.jpg';
 
 const featured = students.filter((s) => ['mathias', 'yadong', 'sitthichai'].includes(s.id));
+const highlights = ['30+ Years Coaching', 'All Levels Welcome', 'Forges Champions'];
 ---
 
-<Base>
+<Base
+  title="Muay Thai Coach in Singapore · Ajarn Laem"
+  description="Train authentic Muay Thai in Singapore with Ajarn Laem at 8 Muay Thai on Orchard Road. 30+ years of coaching, from beginners to world champions."
+>
   <section class="hero">
+    <Image
+      class="hero-photo"
+      src={heroImage}
+      alt="Ajarn Laem holding focus mitts for a student in the gym"
+      widths={[640, 800, 1024]}
+      sizes="100vw"
+      quality={65}
+      priority
+    />
     <div class="hero-inner">
-      <p class="eyebrow">Muay Thai · Singapore</p>
-      <h1>Ajarn Laem</h1>
+      <h1><span class="eyebrow">Muay Thai coach in Singapore</span>{' '}<span class="hero-name">Ajarn Laem</span></h1>
       <p class="lede">
         Learn authentic Muay Thai from a coach who grooms world champions. Thirty years of teaching. All levels welcome.
       </p>
       <div class="actions">
         <a class="btn" href="#contact">Train with Ajarn</a>
-        <a class="btn btn-ghost" href="/about">About me</a>
+        <a class="btn btn-ghost" href="/about/">About me</a>
       </div>
     </div>
   </section>
 
   <div class="stats">
-    <div class="stat">
-      <strong>30+ years</strong>
-      <span>Coaching and training around the world</span>
+    <div class="stats-track">
+      <ul class="stats-group">
+        {highlights.map((item) => (
+          <li class="stat"><strong>{item}</strong></li>
+        ))}
+      </ul>
     </div>
-    <div class="stat">
-      <strong>All levels</strong>
-      <span>Beginners through professionals</span>
-    </div>
-    <div class="stat">
-      <strong>Champions</strong>
-      <span>UFC, Lumpinee, WBC, Glory</span>
-    </div>
+    <script>
+      const track = document.querySelector<HTMLElement>('.stats-track');
+      const group = track?.querySelector<HTMLElement>('.stats-group');
+      if (track && group) {
+        const items = [...group.children];
+        for (let i = 0; i < 3; i++) {
+          for (const item of items) {
+            const copy = item.cloneNode(true) as HTMLElement;
+            copy.setAttribute('aria-hidden', 'true');
+            copy.dataset.repeat = '';
+            group.append(copy);
+          }
+        }
+        const twin = group.cloneNode(true) as HTMLElement;
+        twin.setAttribute('aria-hidden', 'true');
+        track.append(twin);
+        track.classList.add('is-ready');
+      }
+    </script>
   </div>
 
   <section>
     <div class="wrap split">
       <div class="frame">
-        <img src="/images/aj-student-2.jpg" alt="Ajarn Laem with students" />
+        <Image
+          src={aboutImage}
+          alt="Ajarn Laem demonstrating a guard technique with a student during class"
+          widths={[480, 800, 1200, 1600, 2048]}
+          sizes="(max-width: 1080px) 100vw, 50vw"
+        />
       </div>
       <div class="copy">
         <p class="eyebrow">Who I am</p>
@@ -50,7 +87,7 @@ const featured = students.filter((s) => ['mathias', 'yadong', 'sitthichai'].incl
           Sessions focus on the authentic art of Muay Thai: proper technique and a strong foundation, shaped to your current skill and what you want from training. With thirty years of pad holding, come feel the difference.
         </p>
         <div class="actions">
-          <a class="btn btn-ghost" href="/about">About Ajarn</a>
+          <a class="btn btn-ghost" href="/about/">About Ajarn</a>
         </div>
       </div>
     </div>
@@ -62,20 +99,8 @@ const featured = students.filter((s) => ['mathias', 'yadong', 'sitthichai'].incl
         <h2>In the gym</h2>
       </div>
       <div class="videos">
-        <div class="video">
-          <iframe
-            src="https://www.youtube.com/embed/xJHr8ZHHo_Q"
-            title="Training with Ajarn Laem"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen></iframe>
-        </div>
-        <div class="video">
-          <iframe
-            src="https://www.youtube.com/embed/qOQOZGtfGB8"
-            title="Ajarn Laem technique"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen></iframe>
-        </div>
+        <Video id="xJHr8ZHHo_Q" title="Ajarn Laem × Song Yadong" poster={poster0} />
+        <Video id="qOQOZGtfGB8" title="Kem Muaythai Gym: A Muay Thai Journey" poster={poster1} />
       </div>
     </div>
   </section>
@@ -84,13 +109,18 @@ const featured = students.filter((s) => ['mathias', 'yadong', 'sitthichai'].incl
     <div class="wrap">
       <div class="section-head">
         <h2>Notable students</h2>
-        <a class="btn btn-ghost" href="/students">All students</a>
+        <a class="btn btn-ghost" href="/students/">All students</a>
       </div>
       <div class="cards">
         {
           featured.map((student) => (
-            <a class="card" href={`/students#${student.id}`}>
-              <img src={student.image} alt={student.alt} />
+            <a class="card" href={`/students/#${student.id}`}>
+              <Image
+                src={student.image}
+                alt={student.alt}
+                widths={[320, 480, 600]}
+                sizes="(max-width: 1080px) 100vw, 33vw"
+              />
               <div class="card-body">
                 <h3>{student.name}</h3>
                 <p>{student.highlights[0]}</p>
