@@ -1,12 +1,26 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { students, testimonials } from '../data/site';
+import heroImage from '../assets/images/hero.jpg';
+import aboutImage from '../assets/images/aj-student-2.jpg';
 
 const featured = students.filter((s) => ['mathias', 'yadong', 'sitthichai'].includes(s.id));
 ---
 
-<Base>
+<Base
+  title="Muay Thai Coach in Singapore · Ajarn Laem"
+  description="Train authentic Muay Thai in Singapore with Ajarn Laem at 8 Muay Thai on Orchard Road. 30+ years of coaching, from beginners to world champions."
+>
   <section class="hero">
+    <Image
+      class="hero-photo"
+      src={heroImage}
+      alt="Ajarn Laem holding focus mitts for a student in the gym"
+      widths={[640, 1024]}
+      sizes="100vw"
+      priority
+    />
     <div class="hero-inner">
       <p class="eyebrow">Muay Thai · Singapore</p>
       <h1>Ajarn Laem</h1>
@@ -15,7 +29,7 @@ const featured = students.filter((s) => ['mathias', 'yadong', 'sitthichai'].incl
       </p>
       <div class="actions">
         <a class="btn" href="#contact">Train with Ajarn</a>
-        <a class="btn btn-ghost" href="/about">About me</a>
+        <a class="btn btn-ghost" href="/about/">About me</a>
       </div>
     </div>
   </section>
@@ -38,7 +52,12 @@ const featured = students.filter((s) => ['mathias', 'yadong', 'sitthichai'].incl
   <section>
     <div class="wrap split">
       <div class="frame">
-        <img src="/images/aj-student-2.jpg" alt="Ajarn Laem with students" />
+        <Image
+          src={aboutImage}
+          alt="Ajarn Laem demonstrating a guard technique with a student during class"
+          widths={[480, 800, 1200, 1600, 2048]}
+          sizes="(max-width: 1080px) 100vw, 50vw"
+        />
       </div>
       <div class="copy">
         <p class="eyebrow">Who I am</p>
@@ -50,7 +69,7 @@ const featured = students.filter((s) => ['mathias', 'yadong', 'sitthichai'].incl
           Sessions focus on the authentic art of Muay Thai: proper technique and a strong foundation, shaped to your current skill and what you want from training. With thirty years of pad holding, come feel the difference.
         </p>
         <div class="actions">
-          <a class="btn btn-ghost" href="/about">About Ajarn</a>
+          <a class="btn btn-ghost" href="/about/">About Ajarn</a>
         </div>
       </div>
     </div>
@@ -66,6 +85,7 @@ const featured = students.filter((s) => ['mathias', 'yadong', 'sitthichai'].incl
           <iframe
             src="https://www.youtube.com/embed/xJHr8ZHHo_Q"
             title="Training with Ajarn Laem"
+            loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>
         </div>
@@ -73,6 +93,7 @@ const featured = students.filter((s) => ['mathias', 'yadong', 'sitthichai'].incl
           <iframe
             src="https://www.youtube.com/embed/qOQOZGtfGB8"
             title="Ajarn Laem technique"
+            loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>
         </div>
@@ -84,13 +105,18 @@ const featured = students.filter((s) => ['mathias', 'yadong', 'sitthichai'].incl
     <div class="wrap">
       <div class="section-head">
         <h2>Notable students</h2>
-        <a class="btn btn-ghost" href="/students">All students</a>
+        <a class="btn btn-ghost" href="/students/">All students</a>
       </div>
       <div class="cards">
         {
           featured.map((student) => (
-            <a class="card" href={`/students#${student.id}`}>
-              <img src={student.image} alt={student.alt} />
+            <a class="card" href={`/students/#${student.id}`}>
+              <Image
+                src={student.image}
+                alt={student.alt}
+                widths={[320, 480, 600]}
+                sizes="(max-width: 1080px) 100vw, 33vw"
+              />
               <div class="card-body">
                 <h3>{student.name}</h3>
                 <p>{student.highlights[0]}</p>

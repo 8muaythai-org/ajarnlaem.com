@@ -33,6 +33,7 @@ body {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -162,12 +163,30 @@ p {
   min-height: calc(100vh - 64px);
   display: grid;
   align-items: end;
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(37, 36, 34, 0.88) 78%),
-    url("/images/hero.jpg") center 42% / cover no-repeat;
+  overflow: hidden;
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  z-index: 0;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(37, 36, 34, 0.88) 78%);
+  z-index: 1;
 }
 
 .hero-inner {
+  position: relative;
+  z-index: 2;
   padding: 4rem 0 3.5rem;
   width: min(var(--max), calc(100% - 2.5rem));
   margin-inline: auto;
@@ -300,6 +319,7 @@ section {
   max-width: 200px;
   justify-self: center;
   display: block;
+  cursor: pointer;
 }
 
 .life-map-sg {
@@ -315,12 +335,78 @@ section {
   stroke-linejoin: round;
 }
 
+.life-map clipPath path {
+  fill: none;
+  stroke: none;
+}
+
+.life-map path.life-map-outline {
+  fill: none;
+  stroke: rgba(255, 252, 242, 0.85);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.life-map-flag {
+  opacity: 1;
+  filter: saturate(0.92);
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.life-map-flag rect,
+.life-map-flag circle,
+.life-map-flag polygon {
+  stroke: none;
+}
+
+.origin-pin-ring {
+  fill: var(--cream);
+}
+
 .origin-pin {
   fill: var(--gold);
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.55));
 }
 
 .origin-pin-core {
   fill: var(--ink);
+}
+
+.origin-pin-ring,
+.origin-pin,
+.origin-pin-core {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+@media (max-width: 800px) {
+  .life-map.is-active .life-map-flag {
+    opacity: 0.48;
+    filter: saturate(0.42);
+  }
+
+  .life-map.is-active .origin-pin-ring,
+  .life-map.is-active .origin-pin,
+  .life-map.is-active .origin-pin-core {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 801px) {
+  .life-map {
+    cursor: default;
+  }
+
+  .life-map:hover .life-map-flag {
+    opacity: 0.48;
+    filter: saturate(0.42);
+  }
+
+  .life-map:hover .origin-pin-ring,
+  .life-map:hover .origin-pin,
+  .life-map:hover .origin-pin-core {
+    opacity: 1;
+  }
 }
 
 .life-stop p {
@@ -368,9 +454,10 @@ section {
 @media (min-width: 801px) {
   .life-taught {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: flex-start;
-    gap: 4rem;
+    gap: 2.5rem 3rem;
   }
 }
 
@@ -749,6 +836,18 @@ section {
   font-size: clamp(3.2rem, 8vw, 6rem);
 }
 
+.h1-topic {
+  display: block;
+  margin-bottom: 0.85rem;
+  color: var(--mist);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: none;
+}
+
 .page-hero p {
   color: var(--mist);
   max-width: 36rem;
@@ -806,10 +905,12 @@ section {
 }
 
 @media (max-width: 700px) {
-  .hero {
-    background:
-      linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(37, 36, 34, 0.9) 80%),
-      url("/images/hero.jpg") 62% 36% / cover no-repeat;
+  .hero-photo {
+    object-position: 62% 36%;
+  }
+
+  .hero::after {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(37, 36, 34, 0.9) 80%);
   }
 }
 
